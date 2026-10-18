@@ -1,0 +1,21 @@
+apiVersion: anycd.io/v1
+kind: HostState
+
+packages:
+  - name: jq
+    manager: apt
+    version: "1.7"
+    state: present
+  - name: cowsay
+    manager: auto
+    state: present
+  - name: telnet
+    manager: apt
+    state: absent
+
+files:
+  - source: README.md
+    dest: /tmp/myReadme.md
+    mode: "0644"
+    owner: root
+    group: root
