@@ -4,7 +4,7 @@ kind: HostState
 packages:
   - name: jq
     manager: apt
-    version: "1.7"
+    version: "2.1"
     state: present
   - name: cowsay
     manager: auto
