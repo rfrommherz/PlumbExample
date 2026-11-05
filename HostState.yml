@@ -4,7 +4,6 @@ kind: HostState
 packages:
   - name: jq
     manager: apt
-    version: "1.6-2.1+deb12u3"
     state: present
   - name: cowsay
     manager: auto
