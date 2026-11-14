@@ -15,3 +15,5 @@ files:
     mode: "0644"
     owner: root
     group: root
+    requires:
+      - package: jq
