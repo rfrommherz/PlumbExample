@@ -3,13 +3,13 @@ kind: HostState
 
 packages:
   - name: jq
-    manager: apt
+    manager: auto
     state: present
   - name: cowsay
     manager: auto
     state: present
   - name: telnet
-    manager: apt
+    manager: auto
     state: absent
 
 files:
