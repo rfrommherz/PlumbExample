@@ -1,5 +1,7 @@
 apiVersion: anycd.io/v1
 kind: HostState
+updates:
+  every: 24h
 
 packages:
   - name: jq
