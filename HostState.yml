@@ -1,6 +1,6 @@
 apiVersion: anycd.io/v1
 kind: HostState
-updates:
+packageUpdates:
   every: 24h
 
 packages:
