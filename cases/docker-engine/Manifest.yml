@@ -1,0 +1,58 @@
+apiVersion: anycd.io/v1
+repositories:
+  - name: docker
+    manager: apt
+    uri: https://download.docker.com/linux/ubuntu
+    suite: auto
+    components: [stable]
+    signedBy:
+      url: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+packages:
+  - name: ca-certificates
+    manager: apt
+    state: present
+  - name: curl
+    manager: apt
+    state: present
+  - name: docker.io
+    manager: apt
+    state: absent
+  - name: containerd
+    manager: apt
+    state: absent
+  - name: runc
+    manager: apt
+    state: absent
+  - name: docker-ce
+    manager: apt
+    state: present
+    requires:
+      - repository: docker
+      - package: ca-certificates
+  - name: docker-ce-cli
+    manager: apt
+    state: present
+    requires:
+      - repository: docker
+  - name: containerd.io
+    manager: apt
+    state: present
+    requires:
+      - repository: docker
+  - name: docker-buildx-plugin
+    manager: apt
+    state: present
+    requires:
+      - repository: docker
+  - name: docker-compose-plugin
+    manager: apt
+    state: present
+    requires:
+      - repository: docker
+services:
+  - name: docker
+    state: started
+    enabled: true
+    requires:
+      - package: docker-ce

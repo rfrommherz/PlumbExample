@@ -1,0 +1,8 @@
+apiVersion: anycd.io/v1
+deploySlot:
+  time: "14:00"
+  timezone: Europe/Berlin
+packages:
+  - name: jq
+    manager: auto
+    state: present

@@ -1,0 +1,12 @@
+apiVersion: anycd.io/v1
+packageUpdates:
+  mode: auto
+  every: 12h
+  constraints:
+    - name: jq
+    - name: curl
+      version: "8.5.0-2"
+packages:
+  - name: jq
+    manager: auto
+    state: present

@@ -1,0 +1,7 @@
+apiVersion: anycd.io/v1
+commands:
+  - name: mark-ready
+    run: mkdir -p /tmp/anycd-example && touch /tmp/anycd-example/ready
+    asserts:
+      - test -d /tmp/anycd-example
+      - test -f /tmp/anycd-example/ready

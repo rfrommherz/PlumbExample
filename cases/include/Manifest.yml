@@ -1,0 +1,7 @@
+apiVersion: anycd.io/v1
+include:
+  - local: manifest/tools.yaml
+packages:
+  - name: curl
+    manager: auto
+    state: present

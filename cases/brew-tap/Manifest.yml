@@ -1,0 +1,12 @@
+apiVersion: anycd.io/v1
+repositories:
+  - name: homebrew-cask
+    manager: brew
+    tap: homebrew/cask
+    state: present
+packages:
+  - name: jq
+    manager: brew
+    state: present
+    requires:
+      - repository: homebrew-cask

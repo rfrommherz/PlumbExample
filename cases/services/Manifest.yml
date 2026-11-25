@@ -1,0 +1,11 @@
+apiVersion: anycd.io/v1
+packages:
+  - name: nginx
+    manager: apt
+    state: present
+services:
+  - name: nginx
+    state: started
+    enabled: true
+    requires:
+      - package: nginx

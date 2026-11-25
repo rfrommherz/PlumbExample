@@ -1,0 +1,21 @@
+apiVersion: anycd.io/v1
+packageUpdates:
+  mode: report
+  every: 24h
+
+packages:
+  - name: jq
+    manager: auto
+    state: present
+  - name: telnet
+    manager: auto
+    state: absent
+
+files:
+  - source: README.md
+    dest: /tmp/myReadme.md
+    mode: "0644"
+    owner: root
+    group: root
+    requires:
+      - package: jq

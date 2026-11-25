@@ -1,0 +1,19 @@
+apiVersion: anycd.io/v1
+configMaps:
+  app-config:
+    greeting.txt: |
+      hello from a ConfigMap
+    settings.env: |
+      APP_ENV=example
+      APP_LOG=info
+files:
+  - dest: /tmp/anycd-example-greeting.txt
+    mode: "0644"
+    configMap:
+      name: app-config
+      key: greeting.txt
+  - dest: /tmp/anycd-example-settings.env
+    mode: "0600"
+    configMap:
+      name: app-config
+      key: settings.env

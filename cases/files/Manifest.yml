@@ -1,19 +1,11 @@
 apiVersion: anycd.io/v1
-kind: HostState
-packageUpdates:
-  every: 24h
-
 packages:
   - name: jq
     manager: auto
     state: present
-  - name: telnet
-    manager: auto
-    state: absent
-
 files:
   - source: README.md
-    dest: /tmp/myReadme.md
+    dest: /tmp/anycd-example-readme.md
     mode: "0644"
     owner: root
     group: root

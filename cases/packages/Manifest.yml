@@ -1,0 +1,12 @@
+apiVersion: anycd.io/v1
+packages:
+  - name: jq
+    manager: auto
+    state: present
+  - name: curl
+    manager: auto
+    version: "8.5.0"
+    state: present
+  - name: telnet
+    manager: auto
+    state: absent

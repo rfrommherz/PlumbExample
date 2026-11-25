@@ -1,0 +1,8 @@
+apiVersion: anycd.io/v1
+packageUpdates:
+  mode: report
+  every: 24h
+packages:
+  - name: jq
+    manager: auto
+    state: present
