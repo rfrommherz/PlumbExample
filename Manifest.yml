@@ -1,21 +1,84 @@
 apiVersion: anycd.io/v1
+
+deploySlot:
+  time: "04:00"
+  timezone: Europe/Berlin
+
 packageUpdates:
-  mode: report
+  mode: auto
   every: 24h
+  constraints:
+    - name: jq
+      version: "1.7"
+
+include:
+  - local: manifest/package.yml
+
+configMaps:
+  app-config:
+    greeting.txt: |
+      hello
+
+repositories:
+  - name: docker
+    manager: apt
+    state: present
+    uri: https://download.docker.com/linux/ubuntu
+    suite: auto
+    components:
+      - stable
+    architectures:
+      - amd64
+    signedBy:
+      url: https://download.docker.com/linux/ubuntu/gpg
 
 packages:
   - name: jq
-    manager: auto
+    manager: apt
+    version: "1.7"
     state: present
+    requires:
+      - repository: docker
   - name: telnet
-    manager: auto
+    manager: apt
     state: absent
+
+commands:
+  - name: mark-ready
+    run: mkdir -p /tmp/anycd-example && touch /tmp/anycd-example/ready
+    asserts:
+      - test -f /tmp/anycd-example/ready
+    requires:
+      - package: jq
 
 files:
   - source: README.md
-    dest: /tmp/myReadme.md
+    dest: /tmp/anycd-example-readme.md
     mode: "0644"
     owner: root
     group: root
     requires:
       - package: jq
+  - dest: /tmp/anycd-example-greeting.txt
+    mode: "0644"
+    owner: root
+    group: root
+    configMap:
+      name: app-config
+      key: greeting.txt
+    requires:
+      - command: mark-ready
+
+services:
+  - name: nginx
+    state: stopped
+    enabled: false
+  - name: docker
+    state: started
+    enabled: true
+    requires:
+      - repository: docker
+      - package: jq
+      - command: mark-ready
+      - file: /tmp/anycd-example-readme.md
+      - service: nginx
