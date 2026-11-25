@@ -1,5 +1,5 @@
 apiVersion: anycd.io/v1
 packages:
   - name: curl
-    manager: apt
+    manager: auto
     state: present

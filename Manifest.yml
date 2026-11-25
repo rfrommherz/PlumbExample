@@ -1,7 +1,7 @@
 apiVersion: anycd.io/v1
 
 deploySlot:
-  time: "23:52"
+  time: "00:05"
   timezone: Europe/Berlin
 
 packageUpdates:
@@ -9,7 +9,6 @@ packageUpdates:
   every: 24h
   constraints:
     - name: jq
-      version: "1.7"
 
 include:
   - local: manifest/package.yml
@@ -21,7 +20,7 @@ configMaps:
 
 repositories:
   - name: docker
-    manager: apt
+    manager: auto
     state: present
     uri: https://download.docker.com/linux/ubuntu
     suite: auto
@@ -34,13 +33,12 @@ repositories:
 
 packages:
   - name: jq
-    manager: apt
-    version: "1.7"
+    manager: auto
     state: present
     requires:
       - repository: docker
   - name: telnet
-    manager: apt
+    manager: auto
     state: absent
 
 commands:
