@@ -1,7 +1,7 @@
 apiVersion: anycd.io/v1
 
 deploySlot:
-  time: "04:00"
+  time: "23:52"
   timezone: Europe/Berlin
 
 packageUpdates:
