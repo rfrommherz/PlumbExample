@@ -1,4 +1,4 @@
-apiVersion: anycd.io/v1
+apiVersion: plumb.io/v1
 packageUpdates:
   mode: auto
   every: 24h

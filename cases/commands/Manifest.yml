@@ -1,4 +1,4 @@
-apiVersion: anycd.io/v1
+apiVersion: plumb.io/v1
 commands:
   - name: mark-ready
     run: mkdir -p /tmp/anycd-example && touch /tmp/anycd-example/ready

@@ -1,6 +1,6 @@
 # AnyCDExample
 
-Sample application repository for AnyCD.
+Sample application repository for Plumb.
 
-- Root [`Manifest.yml`](Manifest.yml) — small demo used with the local AnyCD stack
+- Root [`Manifest.yml`](Manifest.yml) — small demo used with the local Plumb stack
 - [`cases/`](cases/) — one folder per Manifest scenario (packages, files, services, includes, kinds, …)

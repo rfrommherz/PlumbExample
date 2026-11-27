@@ -17,4 +17,4 @@ Each subdirectory is one Manifest scenario. Copy that folder’s contents to the
 | [include](include/) | Root Manifest that includes another file |
 | [configmap](configmap/) | `configMaps` content written as files |
 
-The root [Manifest.yml](../Manifest.yml) is the small demo used with the local AnyCD stack.
+The root [Manifest.yml](../Manifest.yml) is the small demo used with the local Plumb stack.
