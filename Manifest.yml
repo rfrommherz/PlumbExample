@@ -43,21 +43,21 @@ packages:
 
 commands:
   - name: mark-ready
-    run: mkdir -p /tmp/anycd-example && touch /tmp/anycd-example/ready
+    run: mkdir -p /tmp/plumb-example && touch /tmp/plumb-example/ready
     asserts:
-      - test -f /tmp/anycd-example/ready
+      - test -f /tmp/plumb-example/ready
     requires:
       - package: jq
 
 files:
   - source: README.md
-    dest: /tmp/anycd-example-readme.md
+    dest: /tmp/plumb-example-readme.md
     mode: "0644"
     owner: root
     group: root
     requires:
       - package: jq
-  - dest: /tmp/anycd-example-greeting.txt
+  - dest: /tmp/plumb-example-greeting.txt
     mode: "0644"
     owner: root
     group: root
@@ -78,5 +78,5 @@ services:
       - repository: docker
       - package: jq
       - command: mark-ready
-      - file: /tmp/anycd-example-readme.md
+      - file: /tmp/plumb-example-readme.md
       - service: nginx

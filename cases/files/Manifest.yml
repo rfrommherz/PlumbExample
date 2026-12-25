@@ -5,7 +5,7 @@ packages:
     state: present
 files:
   - source: README.md
-    dest: /tmp/anycd-example-readme.md
+    dest: /tmp/plumb-example-readme.md
     mode: "0644"
     owner: root
     group: root

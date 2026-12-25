@@ -7,12 +7,12 @@ configMaps:
       APP_ENV=example
       APP_LOG=info
 files:
-  - dest: /tmp/anycd-example-greeting.txt
+  - dest: /tmp/plumb-example-greeting.txt
     mode: "0644"
     configMap:
       name: app-config
       key: greeting.txt
-  - dest: /tmp/anycd-example-settings.env
+  - dest: /tmp/plumb-example-settings.env
     mode: "0600"
     configMap:
       name: app-config

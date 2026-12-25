@@ -1,7 +1,7 @@
 apiVersion: plumb.io/v1
 commands:
   - name: mark-ready
-    run: mkdir -p /tmp/anycd-example && touch /tmp/anycd-example/ready
+    run: mkdir -p /tmp/plumb-example && touch /tmp/plumb-example/ready
     asserts:
-      - test -d /tmp/anycd-example
-      - test -f /tmp/anycd-example/ready
+      - test -d /tmp/plumb-example
+      - test -f /tmp/plumb-example/ready
